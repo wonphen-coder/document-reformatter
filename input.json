@@ -1,0 +1,6 @@
+{
+  "input_file": "test.pdf",
+  "output_format": "docx",
+  "template": "技术方案排版模板",
+  "output_dir": "./output"
+}

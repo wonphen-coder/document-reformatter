@@ -1,0 +1,31 @@
+def clean_heading_text(text):
+    """清理标题文本中的多余空格（保持 # 标记，清理中文标点和汉字之间的空格）"""
+    # 中文标点列表，避免正则中的字符类问题
+    chinese_punc_list = ['，', '。', '！', '？', '、', '；', '：', '"', '"', "'", "'", '（', '）', '【', '】', '《', '》']
+    
+    text = text.rstrip()
+    
+    # 提取 # 标记和标题内容
+    match = re.match(r'^(\s*)(#{1,6})(\s+)(.*?)(\s*)$', text)
+    if match:
+        leading_spaces = match.group(1)
+        hashes = match.group(2)
+        content = match.group(4)
+        
+        # 清理标题内容中的多余空格
+        # 处理多余空格：多个空格替换为单个空格
+        cleaned_content = re.sub(r'\s+', ' ', content)
+        # 处理中文标点前后的空格
+        for punc in chinese_punc_list:
+            cleaned_content = cleaned_content.replace(' ' + punc, punc)
+            cleaned_content = cleaned_content.replace(punc + ' ', punc)
+        # 删除中文汉字之间的空格
+        cleaned_content = re.sub(r'([\u4e00-\u9fff])\s+([\u4e00-\u9fff])', r'\1\2', cleaned_content)
+        # 处理数字、字母与中文之间的空格（保留一个空格）
+        cleaned_content = re.sub(r'([a-zA-Z0-9])\s+([\u4e00-\u9fff])', r'\1 \2', cleaned_content)
+        cleaned_content = re.sub(r'([\u4e00-\u9fff])\s+([a-zA-Z0-9])', r'\1 \2', cleaned_content)
+        cleaned_content = cleaned_content.strip()
+        
+        return f'{leading_spaces}{hashes} {cleaned_content}'
+    
+    return text

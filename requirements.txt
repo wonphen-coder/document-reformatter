@@ -1,0 +1,18 @@
+# document-reformatter Python 依赖
+# 安装命令: pip install -r requirements.txt
+
+# 核心依赖
+python-docx>=0.8.11
+pypandoc>=1.11
+Pillow>=9.0.0
+lxml>=4.9.0
+
+# 可选依赖
+markitdown>=0.0.1a2
+
+# Windows 特定依赖（DOC 转换需要 Word）
+# 仅 Windows 系统需要
+# pywin32>=300
+
+# PDF 转换可选依赖
+# marker-pdf>=0.3.0

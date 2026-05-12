@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "prompt": "帮我把这个脏文档按技术方案模板重新排版",
+    "expected": "识别源文档内容，按技术方案排版模板输出格式规范的DOCX文件"
+  },
+  {
+    "id": 2,
+    "prompt": "把这份政府通知PDF转成Word并按公文样式排版",
+    "expected": "PDF转DOCX，应用机关公文排版模板"
+  },
+  {
+    "id": 3,
+    "prompt": "我的硕士论文Word文档需要按论文模板排版",
+    "expected": "DOCX转DOCX，应用专硕论文排版模板，保持论文结构完整"
+  },
+  {
+    "id": 4,
+    "prompt": "把文档转成Markdown格式",
+    "expected": "Word/PDF转Markdown，保持格式和图片引用"
+  },
+  {
+    "id": 5,
+    "prompt": "这个投标文件需要转换成PDF格式",
+    "expected": "DOCX转PDF，应用技术方案模板"
+  }
+]
